@@ -1,0 +1,75 @@
+# LegaC Vista Properties: design language and project rules
+
+Swiss-run real estate house for exceptional residences and select commercial property in the UAE
+(Dubai, Abu Dhabi, Ras Al Khaimah). Part of the LegaC group (LegaC Capital AG, Zug; LegaC LLC, Dubai).
+The site should feel like a Swiss private bank crossed with an architecture monograph, set in a vertical city:
+precise, calm, expensive. **Restraint is the brief.**
+
+## Concept
+
+"Vista" is the view, and in the UAE the view is height. Everything is organised around elevation,
+light and the vertical axis. Every property is presented by its floor, its orientation and what it sees.
+
+## Palette (closed: Tailwind defaults are reset in `app/globals.css`)
+
+| Token | Hex | Use |
+|---|---|---|
+| `navy` | #141C2B | Text; dark sections (inverted to white type) |
+| `navy-2` | #2A3F5A | Hairlines (at 26% as `rule`), UI, secondary text (`muted`) |
+| `white` | #FFFFFF | Type on navy; surfaces |
+| `mist` | #F4F6F8 | Main light background |
+| `steel` | #9DB4CF | Signal accent, sparingly: hover, active, map pins, live indicator |
+
+- No red, orange, gold, pink, purple or teal, anywhere, ever.
+- Steel fails AA as text on light grounds: use it on navy, or as a non-text accent on light.
+- Inverted sections use the `theme-dark` class, which remaps `rule`, `muted` and the focus colour.
+
+## Typography
+
+- Latin: Neue Haas Grotesk (licence pending) → **Inter Tight** stand-in → Helvetica Neue → Arial. No serif.
+- Arabic: **IBM Plex Sans Arabic** (300/400/500), limited by unicode-range so Latin falls through to the grotesk.
+- Mono (coordinates, floors, references): IBM Plex Mono.
+- Display: light (300), tight tracking (-0.03em). Scale tokens `text-display-xl/l/m`, `text-lead`, `text-body`, `text-small`.
+- Labels: `.label`, small uppercase, tracking 0.12em, weight 500.
+- Tabular numerals everywhere (set on `body`).
+- Arabic: no letter-spacing, no uppercase, looser leading (handled globally). Latin islands inside Arabic
+  pages get `lang="en"` (keeps tracking) and `<bdi>` or `dir="ltr"` where order matters.
+
+## Grid and details
+
+- Strict 12-column grid (`.grid-12`, 4 columns below 48rem) inside `.frame` (fluid margins, 2560px cap).
+- 1px hairlines; tabular section numbers (`SectionHead`); `+` crosshairs on grid intersections (`Crosshair`).
+- Persistent vertical scale ruler on the inline-start edge (Stage 2), mirrored in RTL.
+- Square corners. Hairline buttons (`.btn-line`). Wipe underlines (`.link-wipe`).
+- Shift + G overlays the grid in the browser.
+
+## Motion
+
+- GSAP + ScrollTrigger + Lenis. Easing `cubic-bezier(0.22, 1, 0.36, 1)` (`ease-vista`), 0.8–1.4s.
+- Nothing bouncy, no springs, no overshoot. Mirror direction-dependent motion in RTL.
+- Respect `prefers-reduced-motion`: no preloader, no smooth scroll, reveals become plain fades.
+- Simplify effects on mobile.
+
+## Banned
+
+Generic gradient heroes, stock photography, stock skyline carousels, emoji, gold, neon, red, heart/save icons,
+rounded-pill buttons, drop shadows, purple/blue "AI" gradients, countdown banners, template feel,
+"Invest in your dream", "luxury lifestyle", "once in a lifetime", exclamation marks.
+
+## Copy and compliance
+
+- Swiss restraint: short factual sentences. Let data and photography carry it.
+- No investment-return claims: no yields, no "guaranteed ROI", no "capital appreciation".
+- Property information is indicative and subject to verification.
+- Every listing must display its advertising permit number (Trakheesi / DLD). **A listing must not go live without it.**
+- Never invent licence, ORN, permit or trade-licence numbers. Placeholders stay visibly bracketed.
+- All copy lives in `content/` (dictionaries per locale, typed). Arabic must keep the English shape.
+- The site is operated by LegaC Vista Properties and is separate from the investment activities of LegaC Capital AG.
+
+## Tech
+
+- Next.js 16 App Router, TypeScript strict, Tailwind v4 (tokens in `app/globals.css`), `proxy.ts` for locale redirect.
+- Routes under `app/[locale]` (en, ar), statically generated. `PageProps` / `LayoutProps` are global generated types.
+- Logical CSS properties only (`ms-`, `pe-`, `start-`, `border-s`), never left/right.
+- `npm run build` must pass; review screenshots at 1440 and 390 in EN and AR after every stage.
+- `node scripts/export-logo.mjs` regenerates the outlined logo files in `public/brand/`.
