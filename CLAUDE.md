@@ -50,6 +50,17 @@ light and the vertical axis. Every property is presented by its floor, its orien
 - Respect `prefers-reduced-motion`: no preloader, no smooth scroll, reveals become plain fades.
 - Simplify effects on mobile.
 
+## Signature components (built)
+
+- Preloader: pure CSS, only on first visit (`html.intro-play` set by the inline head script); hero waits on `--intro`.
+- Hero: stills crossfade; advance is driven by the progress hairline's CSS animation end, so pause = pause the
+  animation. Starts paused for reduced motion. Corner data uses `<Tick>`.
+- Scale ruler: `ScaleRuler` in the layout; pages configure it with `<RulerConfig height floorHeight highlight />`.
+  Logical insets must resolve in the page direction: never put `dir="ltr"` on an absolutely positioned element.
+- Skyline selector: `content/skylines.ts` paths on a 480 × 160 grid, `pathLength=1`, drawn on intersection.
+- Cursor and grain: desktop only; difference blending so they read on every ground.
+- Split text: lines only, never characters (Arabic joins).
+
 ## Banned
 
 Generic gradient heroes, stock photography, stock skyline carousels, emoji, gold, neon, red, heart/save icons,

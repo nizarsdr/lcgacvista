@@ -40,6 +40,22 @@ const en = {
       headline: ["A clear", "view."],
       intro:
         "A small number of apartments, penthouses, villas and plots in Dubai, Abu Dhabi and Ras Al Khaimah. Each one described by its floor, its orientation and what it sees.",
+      floor: "Floor",
+      of: "of",
+      faces: "Faces",
+      reference: "Reference",
+      orientation: "Orientation",
+      coordinates: "Coordinates",
+      pause: "Pause the slideshow",
+      play: "Play the slideshow",
+      plate: "Plate",
+      placeholderNote: "Placeholder plate. Photography to follow.",
+    },
+    skyline: {
+      label: "Select an emirate",
+      hint: "Each skyline opens its part of the collection.",
+      view: "View properties",
+      count: "{n} properties",
     },
     approach: {
       number: "02",
@@ -66,6 +82,28 @@ const en = {
       label: "Collection",
       note: "The collection follows in the next stage.",
     },
+  },
+
+  emirates: {
+    dubai: "Dubai",
+    "abu-dhabi": "Abu Dhabi",
+    rak: "Ras Al Khaimah",
+  },
+
+  compass: {
+    N: "north",
+    NE: "north-east",
+    E: "east",
+    SE: "south-east",
+    S: "south",
+    SW: "south-west",
+    W: "west",
+    NW: "north-west",
+  },
+
+  ruler: {
+    label: "Elevation",
+    floor: "FL",
   },
 
   stub: {

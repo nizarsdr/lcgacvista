@@ -1,0 +1,30 @@
+{
+  "hero-downtown": {
+    "src": "/plates/hero-downtown.webp",
+    "width": 2400,
+    "height": 1500,
+    "blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAAoAA4BaJaQAAuarr4AAAP6iJiY19PNMc16eQVAf3HKVZAAAAA==",
+    "placeholder": true
+  },
+  "hero-marina": {
+    "src": "/plates/hero-marina.webp",
+    "width": 2400,
+    "height": 1500,
+    "blurDataURL": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAoAA4BaJZwCdAEOvAsIAAD+9qfNFCcJ65tHTM+TTbwA",
+    "placeholder": true
+  },
+  "hero-saadiyat": {
+    "src": "/plates/hero-saadiyat.webp",
+    "width": 2400,
+    "height": 1500,
+    "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoQAAoAA4BaJZQCdAEO5FKYAAD3oLVp8YcLJNte4TwF8EwKRMfuXUROYAA=",
+    "placeholder": true
+  },
+  "hero-marjan": {
+    "src": "/plates/hero-marjan.webp",
+    "width": 2400,
+    "height": 1500,
+    "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAoAA4BaJZwAAud9WAAAAP52+WEn1EMoqClGjPSOXcs8kW6ZIAAA",
+    "placeholder": true
+  }
+}

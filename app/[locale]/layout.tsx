@@ -3,7 +3,13 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { Footer } from "@/components/chrome/Footer";
 import { Nav } from "@/components/chrome/Nav";
+import { Cursor } from "@/components/chrome/Cursor";
+import { Grain } from "@/components/chrome/Grain";
+import { ScaleRuler } from "@/components/chrome/ScaleRuler";
+import { ScrollProgress } from "@/components/chrome/ScrollProgress";
 import { GridOverlay } from "@/components/grid/GridOverlay";
+import { introScript, Preloader } from "@/components/hero/Preloader";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { getDictionary } from "@/content/dictionaries";
 import { site } from "@/content/site";
 import { arabic, latin, mono } from "@/lib/fonts";
@@ -52,8 +58,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       lang={localeMeta[locale].htmlLang}
       dir={dirOf(locale)}
       className={`${latin.variable} ${arabic.variable} ${mono.variable}`}
+      suppressHydrationWarning /* the intro script adds a class before hydration */
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body>
+        <Preloader />
         <a href="#main" className="sr-only-focusable label fixed start-4 top-4 z-[100] bg-navy px-4 py-3 text-white">
           {t.a11y.skip}
         </a>
@@ -62,6 +73,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {children}
         </main>
         <Footer locale={locale} t={{ footer: t.footer, nav: t.nav }} />
+        <ScrollProgress />
+        <ScaleRuler label={t.ruler.label} floorLabel={t.ruler.floor} />
+        <Cursor />
+        <Grain />
+        <SmoothScroll />
         <GridOverlay />
       </body>
     </html>

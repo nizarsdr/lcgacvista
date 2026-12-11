@@ -29,7 +29,7 @@
 
   /* Type: licensed Neue Haas Grotesk goes first once its files are added. */
   --font-sans: "Neue Haas Grotesk Display Pro", var(--font-latin), var(--font-arabic), "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-mono-src), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mono: var(--font-mono-src), var(--font-arabic), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Fluid type scale */
   --text-display-xl: clamp(3.25rem, 10.5vw, 11.5rem);
@@ -259,5 +259,204 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Stage 2: intro, hero, skyline, grain, smooth scroll                 */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --skyline-h: 13rem;
+  /* Delay before the hero reveals: waits for the preloader on a first visit. */
+  --intro: 0.15s;
+}
+html.intro-play {
+  --intro: 1.3s;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Preloader ------------------------------------------------------- */
+.preloader {
+  display: none;
+}
+html.intro-play .preloader {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  color: var(--color-white);
+  animation: preloader-out 0s linear 1.62s forwards;
+}
+.preloader-panel {
+  position: absolute;
+  inset-block: 0;
+  width: 50.5%;
+  background: var(--color-navy);
+  animation: shutter 0.6s var(--ease-vista) 1.02s forwards;
+}
+.preloader-panel--start {
+  inset-inline-start: 0;
+  --shutter-x: -100%;
+}
+.preloader-panel--end {
+  inset-inline-end: 0;
+  --shutter-x: 100%;
+}
+[dir="rtl"] .preloader-panel--start {
+  --shutter-x: 100%;
+}
+[dir="rtl"] .preloader-panel--end {
+  --shutter-x: -100%;
+}
+.preloader-line {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 50%;
+  background: currentColor;
+  transform-origin: bottom;
+  transform: scaleY(0);
+  animation:
+    line-up 0.62s var(--ease-vista) forwards,
+    fade-out 0.25s linear 0.95s forwards;
+}
+.preloader-mark {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 3.875rem); /* the mark's south tick meets the line */
+  width: 3rem;
+  height: 4rem;
+  margin-left: -1.5rem;
+  animation: fade-out 0.25s linear 0.95s forwards;
+}
+.preloader-mark :is(circle, path) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.5s var(--ease-vista) 0.45s forwards;
+}
+.preloader-point {
+  opacity: 0;
+  animation: fade-in 0.2s linear 0.78s forwards;
+}
+@keyframes line-up { to { transform: scaleY(1); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes shutter { to { transform: translateX(var(--shutter-x)); } }
+@keyframes preloader-out { to { visibility: hidden; } }
+
+/* Hero ------------------------------------------------------------ */
+.hero-still {
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 1.8s var(--ease-vista),
+    transform 9s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.hero-still.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+/* Masked line reveal: each line rises from behind its own baseline. */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-block-end: 0.06em;
+  margin-block-end: -0.06em;
+}
+.reveal-line > span {
+  display: block;
+  transform: translateY(108%);
+  animation: rise 1.3s var(--ease-vista) forwards;
+  animation-delay: calc(var(--intro) + var(--i, 0) * 0.12s);
+}
+.reveal-fade {
+  opacity: 0;
+  animation: fade-in-up 1.2s var(--ease-vista) forwards;
+  animation-delay: calc(var(--intro) + 0.25s + var(--i, 0) * 0.1s);
+}
+@keyframes rise { to { transform: translateY(0); } }
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-progress {
+  transform: scaleX(0);
+  animation-name: progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes progress { to { transform: scaleX(1); } }
+
+/* Skyline selector ------------------------------------------------ */
+.skyline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s var(--ease-vista);
+  transition-delay: var(--d, 0ms);
+}
+.skyline.is-drawn path {
+  stroke-dashoffset: 0;
+}
+.skyline-item {
+  transition: opacity 600ms var(--ease-vista);
+}
+.skyline:has(.skyline-item:is(:hover, :focus-visible)) .skyline-item:not(:hover, :focus-visible) {
+  opacity: 0.32;
+}
+.skyline-item svg {
+  transition: transform 900ms var(--ease-vista);
+}
+.skyline-item:is(:hover, :focus-visible) svg {
+  transform: translateY(-4px);
+}
+
+/* Split text lines */
+.split-line {
+  padding-block-end: 0.08em;
+}
+
+/* Grain ----------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .grain {
+    animation: grain 1s steps(8) infinite;
+  }
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-40px, 22px); }
+  50% { transform: translate(28px, -36px); }
+  75% { transform: translate(-18px, -54px); }
+  100% { transform: translate(46px, 30px); }
+}
+
+/* Reduced motion: everything visible at once, no intro. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-line > span,
+  .reveal-fade {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+  .hero-still {
+    transition: opacity 0.01ms;
+    transform: none;
+  }
+  .skyline path {
+    stroke-dashoffset: 0;
+    transition: none;
   }
 }
