@@ -37,6 +37,16 @@ export const site = {
     },
   ],
 
+  /**
+   * Form endpoints (Formspree). PLACEHOLDER: create the forms and paste their
+   * endpoints. While a value still contains "[", forms say they are not yet
+   * connected and send nothing.
+   */
+  forms: {
+    enquiry: "https://formspree.io/f/[enquiry-form-id]",
+    contact: "https://formspree.io/f/[contact-form-id]",
+  },
+
   contact: {
     email: "office@legacvista.example", // PLACEHOLDER
     whatsapp: "https://wa.me/000000000000", // PLACEHOLDER: replace with the advisory line

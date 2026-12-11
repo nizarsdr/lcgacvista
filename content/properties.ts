@@ -40,6 +40,11 @@ export const properties: Property[] = [
     price: 38500000,
     permit: { number: PERMIT_PLACEHOLDER, authority: "DLD · Trakheesi" },
     plates: { main: "hero-downtown", gallery: ["hero-downtown", "prop-businessbay", "hero-marina"] },
+    outlook: { sea: [282, 338], far: [338, 20], density: 0.9, marks: [{ view: "sea", bearing: 310 }, { view: "skyline", bearing: 250 }] },
+    note: {
+      en: "Completed in 2019 and managed by the developer's own facilities team. Full-floor units have private lift lobbies.",
+      ar: "اكتمل عام ٢٠١٩ ويُدار من فريق المرافق التابع للمطوّر. الوحدات التي تشغل طابقاً كاملاً لها ردهات مصاعد خاصة.",
+    },
     featured: true,
   },
   {
@@ -70,6 +75,11 @@ export const properties: Property[] = [
     price: 14900000,
     permit: { number: PERMIT_PLACEHOLDER, authority: "DLD · Trakheesi" },
     plates: { main: "prop-palm", gallery: ["prop-palm", "hero-marina"] },
+    outlook: { sea: [10, 190], far: [60, 150], density: 0.55, marks: [{ view: "sea", bearing: 40 }, { view: "marina", bearing: 105 }, { view: "skyline", bearing: 140 }] },
+    note: {
+      en: "A low building on the crescent, completed in 2022. Twenty-four storeys, two units per floor.",
+      ar: "مبنى منخفض على الهلال، اكتمل عام ٢٠٢٢. أربعة وعشرون طابقاً، ووحدتان في كل طابق.",
+    },
     featured: true,
   },
   {
@@ -100,6 +110,11 @@ export const properties: Property[] = [
     price: 5200000,
     permit: { number: PERMIT_PLACEHOLDER, authority: "DLD · Trakheesi" },
     plates: { main: "hero-marina", gallery: ["hero-marina", "prop-palm"] },
+    outlook: { sea: [222, 342], density: 0.95, marks: [{ view: "sea", bearing: 285 }, { view: "marina", bearing: 200 }] },
+    note: {
+      en: "A tower on the canal edge, completed in 2016. The 47th floor sits above the neighbouring roofs.",
+      ar: "برج على حافة القناة، اكتمل عام ٢٠١٦. الطابق السابع والأربعون يعلو أسطح المباني المجاورة.",
+    },
     featured: true,
   },
   {
@@ -130,6 +145,11 @@ export const properties: Property[] = [
     price: null,
     permit: { number: PERMIT_PLACEHOLDER, authority: "DLD · Trakheesi" },
     plates: { main: "prop-businessbay", gallery: ["prop-businessbay", "hero-downtown"] },
+    outlook: { far: [250, 330], density: 0.85, marks: [{ view: "canal", bearing: 180 }, { view: "skyline", bearing: 290 }] },
+    note: {
+      en: "Office floors in a tower under construction, handover scheduled for 2027. Plans may change before completion.",
+      ar: "طوابق مكتبية في برج قيد الإنشاء، والتسليم مقرر عام ٢٠٢٧. قد تتغير المخططات قبل الإنجاز.",
+    },
   },
   {
     ref: "LVP-0201",
@@ -160,6 +180,11 @@ export const properties: Property[] = [
     price: 32000000,
     permit: { number: PERMIT_PLACEHOLDER, authority: "[Abu Dhabi authority — to confirm]" },
     plates: { main: "hero-saadiyat", gallery: ["hero-saadiyat", "prop-saadiyat-apt"] },
+    outlook: { sea: [250, 70], density: 0.12, marks: [{ view: "sea", bearing: 340 }] },
+    note: {
+      en: "A beachfront villa from 2021 on a private plot. Two levels, with the main rooms on the sea side.",
+      ar: "فيلا على الشاطئ من عام ٢٠٢١ على قطعة أرض خاصة. طابقان، والغرف الرئيسية على جهة البحر.",
+    },
     featured: true,
   },
   {
@@ -190,6 +215,11 @@ export const properties: Property[] = [
     price: 7850000,
     permit: { number: PERMIT_PLACEHOLDER, authority: "[Abu Dhabi authority — to confirm]" },
     plates: { main: "prop-saadiyat-apt", gallery: ["prop-saadiyat-apt", "hero-saadiyat"] },
+    outlook: { sea: [238, 22], far: [200, 238], density: 0.3, marks: [{ view: "sea", bearing: 300 }, { view: "cultural-district", bearing: 222 }] },
+    note: {
+      en: "A twelve-storey building under construction, completion scheduled for 2027. Plans may change before completion.",
+      ar: "مبنى من اثني عشر طابقاً قيد الإنشاء، والإنجاز مقرر عام ٢٠٢٧. قد تتغير المخططات قبل الإنجاز.",
+    },
   },
   {
     ref: "LVP-0301",
@@ -219,6 +249,11 @@ export const properties: Property[] = [
     price: 3400000,
     permit: { number: PERMIT_PLACEHOLDER, authority: "[Ras Al Khaimah authority — to confirm]" },
     plates: { main: "hero-marjan", gallery: ["hero-marjan", "prop-mina-plot"] },
+    outlook: { sea: [30, 200], mountains: [70, 140], density: 0.35, marks: [{ view: "sea", bearing: 160 }, { view: "mountains", bearing: 100 }] },
+    note: {
+      en: "A tower on the island under construction, completion scheduled for 2027. Plans may change before completion.",
+      ar: "برج على الجزيرة قيد الإنشاء، والإنجاز مقرر عام ٢٠٢٧. قد تتغير المخططات قبل الإنجاز.",
+    },
     featured: true,
   },
   {
@@ -250,5 +285,10 @@ export const properties: Property[] = [
     price: null,
     permit: { number: PERMIT_PLACEHOLDER, authority: "[Ras Al Khaimah authority — to confirm]" },
     plates: { main: "prop-mina-plot", gallery: ["prop-mina-plot", "hero-marjan"] },
+    outlook: { sea: [290, 70], mountains: [95, 170], density: 0.06, marks: [{ view: "sea", bearing: 0 }, { view: "mountains", bearing: 130 }] },
+    note: {
+      en: "A residential plot with the masterplan's infrastructure in place. Building permissions to be confirmed with the master developer.",
+      ar: "قطعة أرض سكنية مع اكتمال البنية التحتية للمخطط العام. تُؤكَّد تصاريح البناء مع المطوّر الرئيسي.",
+    },
   },
 ];

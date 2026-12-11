@@ -20,6 +20,24 @@ export type Community = {
   line: Localized;
 };
 
+/**
+ * What the main windows look out on, for the view simulator. Bearings in
+ * degrees from north; ranges run clockwise from the first to the second value
+ * and may wrap through north. PLACEHOLDER: set from a site visit per listing.
+ */
+export type Outlook = {
+  /** Open water: no buildings in the foreground. */
+  sea?: readonly [number, number];
+  /** A distant skyline on the horizon (across water or open ground). */
+  far?: readonly [number, number];
+  /** Low ridge line far inland. */
+  mountains?: readonly [number, number];
+  /** Foreground building density, 0 (open) to 1 (dense city). */
+  density: number;
+  /** Named views, placed on the panorama by bearing. */
+  marks: { view: ViewKey; bearing: number }[];
+};
+
 export type Property = {
   /** House reference, LVP-EENN (EE = emirate block, NN = sequence). Also the URL slug, lowercased. */
   ref: string;
@@ -61,5 +79,8 @@ export type Property = {
    */
   permit: { number: string; authority: string };
   plates: { main: PlateId; gallery: PlateId[] };
+  outlook: Outlook;
+  /** Short note on the building and developer. PLACEHOLDER copy until verified. */
+  note: Localized;
   featured?: boolean;
 };

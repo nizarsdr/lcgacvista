@@ -66,6 +66,15 @@ light and the vertical axis. Every property is presented by its floor, its orien
   read on mount and written with `replaceState`. Row reordering uses GSAP Flip. Whole rows are links via a
   stretched `::after`. Never put an absolutely positioned pseudo-element on a `<tr>` (Chromium gives it a
   column); use an inset shadow on the first cell.
+- Property page: ruler height = building height, steel band = the unit's floor (RulerConfig highlight).
+- Self-drawing SVG: `.draw` + `pathLength="1"` inside `<DrawOnView>`. Never combine with
+  `vector-effect: non-scaling-stroke`, and never show such a drawing above 1:1 (cap `max-width` at the viewBox
+  width): Chrome then draws only part of the stroke. Dashed strokes use `.draw-fade` (the dash CSS overrides them).
+- Labels on drawings (plans, map) are HTML positioned in %, so they stay legible on phones. Drawings are physical:
+  wrap them in `[direction:ltr]`, use `left`, never logical insets.
+- View simulator: canvas, outlook data per listing (`Property.outlook`, PLACEHOLDER). Sun path is an equinox
+  approximation at 25° N: indicative only, and labelled so.
+- Distances are computed straight-line from community reference points (content/landmarks.ts). Never quote travel times.
 - Listings are only published through `lib/listings.ts`, which drops any property without a permit number.
 
 ## Banned

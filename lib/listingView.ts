@@ -34,3 +34,8 @@ export function view(p: Property, t: ListingLabels, locale: Locale) {
     views: p.views.map((v) => t.views[v]).join(" · "),
   };
 }
+
+/** Caption for the window side of a plan: "Facing north-west · 315°". */
+export function floorplanFacing(p: Property, facing: string) {
+  return `${facing} · ${pad(p.orientation, 3)}°`;
+}
