@@ -51,7 +51,3 @@ export const skylines: Record<EmirateId, { coords: string; paths: string[] }> = 
   },
 };
 
-/**
- * PLACEHOLDER counts until Stage 3 derives them from content/properties.ts.
- */
-export const emirateCounts: Record<EmirateId, number> = { dubai: 4, "abu-dhabi": 2, rak: 2 };

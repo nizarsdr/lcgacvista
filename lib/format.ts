@@ -27,3 +27,16 @@ export type Point8 = (typeof POINTS_8)[number];
 export function bearingToPoint8(deg: number): Point8 {
   return POINTS_8[Math.round((((deg % 360) + 360) % 360) / 45) % 8]!;
 }
+
+/** AED price with grouping, or the localized "on request". Latin digits in both locales (UAE convention). */
+export function formatPrice(price: number | null, onRequest: string) {
+  return price === null ? onRequest : `AED ${new Intl.NumberFormat("en-GB").format(price)}`;
+}
+
+/** "6,420 sq ft" and "596 m²" */
+export function formatArea(sqft: number) {
+  return {
+    sqft: `${new Intl.NumberFormat("en-GB").format(sqft)} sq ft`,
+    sqm: `${new Intl.NumberFormat("en-GB").format(Math.round(sqftToSqm(sqft)))} m²`,
+  };
+}

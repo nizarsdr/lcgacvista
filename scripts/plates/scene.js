@@ -281,6 +281,41 @@ window.renderPlate = async function renderPlate(spec) {
     land(6000, 800, 0, -2900, "#8d939a");
   }
 
+  if (kind === "midrise") {
+    // A low waterfront district: mid-rise blocks with deep balconies, a far skyline.
+    land(2400, 600, 0, -420, "#a7a39c");
+    for (let i = 0; i < 16; i++) {
+      const t = tower(r, { w: lerp(30, 60, r()), d: lerp(24, 40, r()), h: lerp(26, 60, r()), tiers: 1 + Math.floor(r() * 2), stone: r() < 0.5 }, tex, sky, envMap);
+      t.position.set(lerp(-500, 500, r()), 3, lerp(-160, -360, r())); scene.add(t);
+    }
+    for (let i = 0; i < 26; i++) {
+      const t = tower(r, { w: lerp(20, 34, r()), d: 24, h: lerp(60, 200, r()) }, tex, sky, envMap);
+      t.position.set(lerp(-2600, 2600, r()), 3, -2400 - r() * 700); scene.add(t);
+    }
+    land(6000, 900, 0, -2700, "#8d939a");
+  }
+
+  if (kind === "plot") {
+    // A surveyed beachfront plot: level sand, corner stakes, a ridge far inland.
+    const ridge = mountains(r, sky); ridge.position.set(0, 0, -2400); ridge.scale.y = 0.4; scene.add(ridge);
+    land(1600, 700, 0, -380, "#cfc8bb");
+    const stake = new THREE.MeshStandardMaterial({ color: "#3a4250", roughness: 0.7 });
+    const tape = new THREE.MeshBasicMaterial({ color: "#eef0f2" });
+    const corners = [[-90, -120], [90, -120], [90, -260], [-90, -260]];
+    corners.forEach(([x, z]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.5, 2.4, 0.5), stake); m.position.set(x, 4.8, z); m.castShadow = true; scene.add(m); });
+    for (let i = 0; i < 4; i++) {
+      const [x1, z1] = corners[i], [x2, z2] = corners[(i + 1) % 4];
+      const len = Math.hypot(x2 - x1, z2 - z1);
+      const line = new THREE.Mesh(new THREE.BoxGeometry(len, 0.08, 0.08), tape);
+      line.position.set((x1 + x2) / 2, 5.6, (z1 + z2) / 2); line.rotation.y = -Math.atan2(z2 - z1, x2 - x1); scene.add(line);
+    }
+    // neighbouring villas, low and white
+    for (let i = 0; i < 7; i++) {
+      const v = villa(envMap); v.scale.setScalar(lerp(0.7, 1, r())); v.position.set(lerp(-700, 700, r()), 3.6, lerp(-330, -600, r())); v.rotation.y = (r() - 0.5) * 0.6;
+      if (Math.abs(v.position.x) < 160 && v.position.z > -320) continue; scene.add(v);
+    }
+  }
+
   if (kind === "view") {
     // From high inside a tower: floor slab, mullions in the foreground, the city below.
     land(6000, 3000, 0, -2600);

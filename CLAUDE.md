@@ -60,6 +60,13 @@ light and the vertical axis. Every property is presented by its floor, its orien
 - Skyline selector: `content/skylines.ts` paths on a 480 × 160 grid, `pathLength=1`, drawn on intersection.
 - Cursor and grain: desktop only; difference blending so they read on every ground.
 - Split text: lines only, never characters (Arabic joins).
+- Collection rail: pinned with `gsap.matchMedia` only at lg+ with motion allowed; otherwise a native snap
+  scroller (`scroll-px` = page margin). Track moves +x in RTL.
+- Index: filter state lives in the URL (`?emirate=&community=&type=&beds=&price=&status=&sort=&dir=&view=`),
+  read on mount and written with `replaceState`. Row reordering uses GSAP Flip. Whole rows are links via a
+  stretched `::after`. Never put an absolutely positioned pseudo-element on a `<tr>` (Chromium gives it a
+  column); use an inset shadow on the first cell.
+- Listings are only published through `lib/listings.ts`, which drops any property without a permit number.
 
 ## Banned
 
