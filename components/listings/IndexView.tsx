@@ -7,7 +7,6 @@ import { gsap } from "gsap";
 import { Flip } from "gsap/Flip";
 import type { Dictionary } from "@/content/dictionaries/en";
 import { plate } from "@/content/plates";
-import { pad } from "@/lib/format";
 import { href, type Locale } from "@/lib/i18n";
 import { applyFilters, priceBands, refToSlug, sortListings, type Filters, type SortKey } from "@/lib/listings";
 import { view } from "@/lib/listingView";
@@ -182,7 +181,7 @@ export function IndexView({ locale, listings, communities, t }: Props) {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-4">
           <p className="mono text-muted" aria-live="polite">
-            {I.results.replace("{n}", pad(results.length)).replace("{total}", pad(listings.length))}
+            {I.results.replace("{n}", String(results.length)).replace("{total}", String(listings.length))}
           </p>
           <div className="flex flex-wrap items-center gap-6">
             {active && (
@@ -239,7 +238,6 @@ export function IndexView({ locale, listings, communities, t }: Props) {
                     </td>
                     <td className="py-4 pe-4 max-md:order-3 max-md:col-span-2 max-md:p-0 max-md:text-body">
                       <span className="block">{v.community}</span>
-                      <span className="label block text-muted md:mt-1">{t.emirates[p.emirate]}</span>
                     </td>
                     <td className="py-4 pe-4 max-md:order-4 max-md:p-0">
                       {v.type} <span className="text-muted">· {v.status}</span>
@@ -248,7 +246,6 @@ export function IndexView({ locale, listings, communities, t }: Props) {
                     <td className="mono py-4 pe-4 max-lg:hidden">{v.beds}</td>
                     <td className="py-4 pe-4 max-md:order-5 max-md:p-0 max-md:text-end">
                       <bdi className="mono block" lang="en">{v.sqft}</bdi>
-                      <bdi className="mono block text-muted max-md:hidden" lang="en">{v.sqm}</bdi>
                     </td>
                     <td className="mono py-4 text-end max-md:order-2 max-md:p-0">
                       <bdi lang="en">{v.price}</bdi>

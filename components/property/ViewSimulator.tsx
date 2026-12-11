@@ -48,7 +48,6 @@ function hash(n: number, seed: number) {
 const seedOf = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7);
 
 const SLOT = 1.6; // degrees per building slot
-const slotPxOf = (fov: number, W: number) => (SLOT / fov) * W;
 
 /* ---------- component ---------- */
 
@@ -174,25 +173,6 @@ export function ViewSimulator({
       const dep = depthAt[x / 2]!;
       if (dep > 1 && dep < below) g.fillRect(x, hy + dep, 2, 1);
     }
-    // Rooftops seen from above, smaller towards the horizon
-    if (elevation > 20) {
-      const rows = 16;
-      for (let r = 0; r < rows; r++) {
-        const t0 = Math.pow(r / rows, 1.7);
-        const t1 = Math.pow((r + 1) / rows, 1.7);
-        const y0 = hy + below * t0;
-        const rh = Math.max(1, below * (t1 - t0) * 0.62);
-        const cw = slotPxOf(fov, W) * (0.5 + t1 * 3);
-        const offset = (hash(r, seed + 11) * cw) | 0;
-        for (let x = -offset, c = 0; x < W; x += cw, c++) {
-          const col = Math.min(depthAt.length - 1, Math.max(0, Math.round(x / 2)));
-          if (y0 < hy + (depthAt[col] ?? 0) + 1) continue;
-          if (hash(r * 131 + c, seed + 12) > 0.55 + outlook.density * 0.35) continue;
-          g.fillStyle = css(mix(building, s.horizon, 0.1 + hash(r * 77 + c, seed + 13) * 0.35 * (1 - t1)));
-          g.fillRect(x, y0, cw * (0.45 + hash(c * 13 + r, seed + 14) * 0.4), rh);
-        }
-      }
-    }
 
     // Mountains: a smooth ridge on the horizon
     if (outlook.mountains) {
@@ -272,20 +252,6 @@ export function ViewSimulator({
     g.fillStyle = css(mix(s.horizon, hex("#ffffff"), 0.3), 0.6);
     g.fillRect(0, hy, W, 1);
 
-    // Compass scale along the top
-    const ink = day > 0.5 ? hex("#141c2b") : hex("#f4f6f8");
-    g.fillStyle = css(ink, 0.8);
-    g.font = `10px ${getComputedStyle(c).getPropertyValue("--font-mono-src") || "monospace"}, monospace`;
-    g.textAlign = "center";
-    const t0 = Math.floor(bAt(0) / 5) * 5;
-    for (let b = t0; b <= bAt(W) + 5; b += 5) {
-      const x = xAt(b);
-      const major = b % 30 === 0;
-      g.fillRect(Math.round(x), 0, 1, major ? 12 : b % 15 === 0 ? 8 : 5);
-      if (major) g.fillText(pad(((b % 360) + 360) % 360, 3), x, 25);
-    }
-    // centre marker
-    g.fillRect(Math.round(W / 2), 0, 1, 34);
   }, [size, hour, bearing, fov, outlook, seed, elevation]);
 
   useEffect(() => {
@@ -337,10 +303,9 @@ export function ViewSimulator({
         />
         {/* named views, placed by bearing (a panorama is physical, so `left` is used in both directions) */}
         {marks.map((m) => (
-          <div key={m.view} className="pointer-events-none absolute top-[2.75rem] flex flex-col items-center" style={{ left: `${50 + (m.off / fov) * 100}%`, transform: "translateX(-50%)" }}>
-            <span className="label whitespace-nowrap bg-mist/85 px-1.5 py-0.5 text-navy">{views[m.view]}</span>
-            <span className="h-10 w-px bg-mist/70" />
-          </div>
+          <span key={m.view} className="label pointer-events-none absolute top-5 whitespace-nowrap text-white/85" style={{ left: `${50 + (m.off / fov) * 100}%`, transform: "translateX(-50%)" }}>
+            {views[m.view]}
+          </span>
         ))}
       </div>
 
@@ -349,7 +314,7 @@ export function ViewSimulator({
         <div className="md:col-span-6">
           <div className="flex items-baseline justify-between">
             <label htmlFor={`time-${refCode}`} className="label text-muted">{t.time}</label>
-            <span className="mono text-lead" lang="en">{timeText}</span>
+            <span className="text-body tabular-nums" lang="en">{timeText}</span>
           </div>
           <input
             id={`time-${refCode}`}
@@ -365,9 +330,6 @@ export function ViewSimulator({
             aria-valuetext={timeText}
             className="range-line mt-2 [direction:ltr]"
           />
-          <div className="mono mt-1 flex justify-between text-muted [direction:ltr]" aria-hidden="true">
-            <span>05:00</span><span>12:00</span><span>20:00</span>
-          </div>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
             <button type="button" className="label link-wipe" onClick={() => { if (hour >= 20.4) setHour(4.5); setPlaying((p) => !p); }} aria-pressed={playing}>
               {playing ? t.pause : t.play}
@@ -380,22 +342,6 @@ export function ViewSimulator({
 
         <div className="flex items-center gap-6 md:col-span-6 md:justify-end">
           <Dial bearing={bearing} setBearing={setBearing} orientation={orientation} fov={fov} label={t.dial} cardinals={t.cardinals} valueText={`${b360}° ${dirName}`} />
-          <dl className="grid min-w-[9.5rem] gap-3 text-small">
-            <div>
-              <dt className="label text-muted">{t.bearing}</dt>
-              <dd className="mono mt-1"><bdi lang="en">{pad(b360, 3)}°</bdi> <span className="font-sans text-muted">{dirName}</span></dd>
-            </div>
-            <div>
-              <dt className="label text-muted">{t.sun}</dt>
-              <dd className="mono mt-1">
-                {sun.altitude > 0 ? (
-                  <bdi lang="en">{pad(Math.round(sun.azimuth), 3)}° / {pad(Math.round(sun.altitude))}°</bdi>
-                ) : (
-                  <span className="font-sans">{t.belowHorizon}</span>
-                )}
-              </dd>
-            </div>
-          </dl>
         </div>
       </div>
       <p className="mt-6 text-small text-muted">{t.note}</p>
@@ -459,7 +405,7 @@ function Dial({
     <svg
       ref={ref}
       viewBox="-64 -64 128 128"
-      className="h-32 w-32 shrink-0 cursor-grab touch-none text-navy [direction:ltr] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy active:cursor-grabbing"
+      className="h-28 w-28 shrink-0 cursor-grab touch-none text-navy [direction:ltr] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy active:cursor-grabbing"
       role="slider"
       tabIndex={0}
       aria-label={label}
@@ -478,11 +424,6 @@ function Dial({
       onPointerCancel={() => (dragging.current = false)}
     >
       <circle r={R} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" />
-      {Array.from({ length: 72 }, (_, i) => {
-        const a = (i * 5 * Math.PI) / 180;
-        const l = i % 18 === 0 ? 8 : i % 2 === 0 ? 4 : 2;
-        return <line key={i} x1={Math.sin(a) * R} y1={-Math.cos(a) * R} x2={Math.sin(a) * (R - l)} y2={-Math.cos(a) * (R - l)} stroke="currentColor" strokeOpacity={i % 18 === 0 ? 1 : 0.5} vectorEffect="non-scaling-stroke" />;
-      })}
       {(["N", "E", "S", "W"] as const).map((k, i) => {
         const a = (i * 90 * Math.PI) / 180;
         return (

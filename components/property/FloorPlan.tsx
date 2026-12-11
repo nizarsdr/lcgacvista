@@ -125,9 +125,6 @@ function LevelDrawing({ level, orientation, t, facing }: { level: Level; orienta
                 style={{ left: `${((ox + (r.x + r.w / 2) * PX) / W) * 100}%`, top: `${((oy + (r.y + r.h / 2) * PX) / H) * 100}%`, ["--d" as string]: `${700 + i * 70}ms` }}
               >
                 <span className={`block whitespace-nowrap text-[0.625rem] md:text-[0.75rem] ${outside ? "text-muted" : ""}`}>{name}</span>
-                {!outside && r.key !== "hall" && (
-                  <span className="mono block text-[0.625rem] text-muted max-sm:hidden">{Math.round(r.w * r.h)} m²</span>
-                )}
               </span>
             );
           })}

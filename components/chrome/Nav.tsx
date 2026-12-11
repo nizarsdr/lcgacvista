@@ -155,9 +155,6 @@ export function Nav({ locale, t }: NavProps) {
                   onClick={() => setOpen(false)}
                   className="group flex items-baseline gap-5 py-4"
                 >
-                  <span className="mono text-steel" lang="en">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <span className="display text-display-m group-hover:text-steel group-aria-[current=page]:text-steel">
                     {t.nav[item.key]}
                   </span>

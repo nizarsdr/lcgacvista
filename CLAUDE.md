@@ -50,6 +50,15 @@ light and the vertical axis. Every property is presented by its floor, its orien
 - Respect `prefers-reduced-motion`: no preloader, no smooth scroll, reveals become plain fades.
 - Simplify effects on mobile.
 
+## Restraint pass (owner feedback: "too many numbers, too many lines")
+
+- One number where one is needed. No section numbers, counters, ticking data, coordinates or refs on display
+  surfaces; refs stay in the Index table and URLs.
+- Rules only to separate rows of data. No crosshair marks, no framed captions, no graticules.
+- Figures are set in the grotesk with tabular numerals (`.mono` now means that); no monospace face.
+- Drawings show their idea and nothing else: the section is an outline and one steel band; the plan names rooms
+  without areas; the map is coast and pin. No custom cursor.
+
 ## Signature components (built)
 
 - Preloader: pure CSS, only on first visit (`html.intro-play` set by the inline head script); hero waits on `--intro`.

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Mark } from "@/components/brand/Mark";
-import { Crosshair } from "@/components/grid/Crosshair";
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/dictionaries/en";
 import { href, type Locale } from "@/lib/i18n";
@@ -21,8 +20,6 @@ export function Footer({ locale, t }: { locale: Locale; t: Pick<Dictionary, "foo
     <footer className="theme-dark relative overflow-hidden">
       <div className="frame pt-16 md:pt-24">
         <div className="relative border-t border-rule pt-8">
-          <Crosshair className="-top-[6px] -start-[5px]" />
-          <Crosshair className="-top-[6px] -end-[5px]" />
 
           <div className="grid-12 gap-y-12">
             {/* Offices */}

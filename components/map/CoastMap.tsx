@@ -46,17 +46,6 @@ export function CoastMap({ pins, label, sea, bounds = UAE_BOUNDS }: { pins: MapP
     <DrawOnView as="figure" className="relative mx-auto" >
       <div className="relative" style={{ maxWidth: W }}>
         <svg viewBox={`0 0 ${W} ${H.toFixed(0)}`} className="block h-auto w-full text-navy [direction:ltr]" role="img" aria-label={label}>
-          <g stroke="var(--color-rule)" className="draw-fade" vectorEffect="non-scaling-stroke">
-            {lons.map((lon) => {
-              const [x] = P([bounds.south, lon]);
-              return <line key={lon} x1={x} x2={x} y1="0" y2={H} strokeDasharray="3 9" vectorEffect="non-scaling-stroke" />;
-            })}
-            {lats.map((lat) => {
-              const [, y] = P([lat, bounds.west]);
-              return <line key={lat} x1="0" x2={W} y1={y} y2={y} strokeDasharray="3 9" vectorEffect="non-scaling-stroke" />;
-            })}
-          </g>
-          <rect x="0.5" y="0.5" width={W - 1} height={H - 1} fill="none" stroke="var(--color-rule-strong)" vectorEffect="non-scaling-stroke" />
           <path className="draw" pathLength={1} d={d} fill="none" stroke="currentColor" strokeWidth="2" style={{ transitionDuration: "2200ms" }} />
 
           {visible.filter((p) => p.kind === "listing").map((p, i) => {
@@ -85,16 +74,6 @@ export function CoastMap({ pins, label, sea, bounds = UAE_BOUNDS }: { pins: MapP
               {sea}
             </span>
           )}
-          {lons.map((lon) => (
-            <span key={lon} className="mono draw-fade absolute bottom-1 ps-1 text-[0.625rem] text-muted" style={{ left: `${(P([bounds.south, lon])[0] / W) * 100}%` }}>
-              {lon.toFixed(stepDeg < 1 ? 1 : 0)}° E
-            </span>
-          ))}
-          {lats.map((lat) => (
-            <span key={lat} className="mono draw-fade absolute start-1 -translate-y-full text-[0.625rem] text-muted" style={{ top: `${(P([lat, bounds.west])[1] / H) * 100}%` }}>
-              {lat.toFixed(stepDeg < 1 ? 1 : 0)}° N
-            </span>
-          ))}
           {visible.filter((p) => p.kind === "landmark" && p.label).map((p, i) => (
             <span key={p.id} className="mono draw-fade absolute ms-2.5 -translate-y-1/2 bg-mist px-1 text-[0.6875rem]" style={{ ...pct(p.coords), ["--d" as string]: `${1500 + i * 60}ms` }}>
               {p.label}

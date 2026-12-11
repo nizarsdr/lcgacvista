@@ -77,10 +77,9 @@ export function SkylineSelector({
             <span className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 border-t border-rule pt-2">
               <span className="text-small md:text-body">{t.emirates[id]}</span>
               <span className="mono hidden text-muted sm:inline">
-                {t.skyline.count.replace("{n}", String(counts[id]).padStart(2, "0"))}
+                {t.skyline.count.replace("{n}", String(counts[id]))}
               </span>
             </span>
-            <span className="mono mt-1 hidden text-muted md:block"><bdi lang="en">{skylines[id].coords}</bdi></span>
           </Link>
         ))}
       </div>

@@ -45,7 +45,7 @@ export function EnquiryPanel({ refCode, title, locale, t }: { refCode: string; t
     state === "sent" ? t.sent : state === "error" ? t.error.replace("{email}", email) : state === "not-connected" ? t.notConnected.replace("{email}", email) : "";
 
   return (
-    <section aria-labelledby={`${id}-h`} className="border-t border-navy pt-6">
+    <section aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`} className="text-lead">{t.title}</h2>
       <p className="mt-2 text-small text-muted">{t.intro}</p>
       <form onSubmit={onSubmit} className="mt-6 grid gap-5" noValidate={false}>
@@ -56,10 +56,6 @@ export function EnquiryPanel({ refCode, title, locale, t }: { refCode: string; t
         <div>
           <label htmlFor={`${id}-email`} className="label text-muted">{t.email}</label>
           <input id={`${id}-email`} name="email" type="email" required autoComplete="email" className="field" dir="ltr" />
-        </div>
-        <div>
-          <label htmlFor={`${id}-phone`} className="label text-muted">{t.phone}</label>
-          <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" className="field" dir="ltr" />
         </div>
         <div>
           <label htmlFor={`${id}-msg`} className="label text-muted">{t.message}</label>
@@ -96,7 +92,7 @@ export function EnquiryPanel({ refCode, title, locale, t }: { refCode: string; t
           {status}
         </p>
       </form>
-      <p className="mt-2 border-t border-rule pt-4 text-small text-muted">{t.discretion}</p>
+      <p className="mt-2 text-small text-muted">{t.discretion}</p>
     </section>
   );
 }

@@ -61,9 +61,6 @@ export function Gallery({ plates, alt, refCode, t }: { plates: Plate[]; alt: str
                   className="object-cover transition-transform duration-[1400ms] ease-vista group-hover:scale-[1.02]"
                 />
               </span>
-              <span className="mono absolute bottom-3 start-3 text-white" lang="en">
-                <bdi>{pad(k + 1)} / {pad(n)}</bdi>
-              </span>
             </button>
           </li>
         ))}

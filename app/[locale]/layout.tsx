@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { Footer } from "@/components/chrome/Footer";
 import { Nav } from "@/components/chrome/Nav";
-import { Cursor } from "@/components/chrome/Cursor";
 import { Grain } from "@/components/chrome/Grain";
 import { ScaleRuler } from "@/components/chrome/ScaleRuler";
 import { ScrollProgress } from "@/components/chrome/ScrollProgress";
@@ -75,7 +74,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <Footer locale={locale} t={{ footer: t.footer, nav: t.nav }} />
         <ScrollProgress />
         <ScaleRuler label={t.ruler.label} floorLabel={t.ruler.floor} />
-        <Cursor />
         <Grain />
         <SmoothScroll />
         <GridOverlay />

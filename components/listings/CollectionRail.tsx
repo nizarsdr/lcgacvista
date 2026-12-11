@@ -97,30 +97,14 @@ export function CollectionRail({ locale, items, t }: Props) {
                     className="object-cover transition-transform duration-[1400ms] ease-vista group-hover:scale-[1.03]"
                   />
                   {/* hairline-framed caption */}
-                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between border border-white/40 px-3 py-2 text-white">
-                    <span className="mono" lang="en"><bdi>{p.ref}</bdi></span>
-                    <span className="mono" lang="en"><bdi>{pad(i + 1)} / {pad(items.length)}</bdi></span>
-                  </div>
                 </div>
                 <div className="mt-4 flex items-baseline justify-between gap-4">
                   <h3 className="text-lead">{p.title[locale]}</h3>
                   <span className="label shrink-0 text-muted">{v.status}</span>
                 </div>
-                <dl className="mt-3 grid grid-cols-2 text-small md:grid-cols-4">
-                  {(
-                    [
-                      [L.community, v.community, false],
-                      [L.floor, v.floor, true],
-                      [L.size, v.sqft, true],
-                      [L.price, v.price, true],
-                    ] as const
-                  ).map(([k, val, latin]) => (
-                    <div key={k} className="border-t border-rule py-2 pe-3">
-                      <dt className="label text-muted">{k}</dt>
-                      <dd className={`mt-1 ${latin ? "mono text-[0.8125rem]" : ""}`}>{latin ? <bdi lang="en">{val}</bdi> : val}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <p className="mt-1 text-small text-muted">
+                  {v.community} · <span className="tabular-nums"><bdi lang="en">{v.price}</bdi></span>
+                </p>
               </Link>
             </li>
           );
@@ -141,11 +125,9 @@ export function CollectionRail({ locale, items, t }: Props) {
 
       {/* progress */}
       <div className="frame mt-8 flex items-center gap-5" aria-hidden="true">
-        <span className="mono text-muted" lang="en"><bdi>{pad(Math.min(current, items.length))} / {pad(items.length)}</bdi></span>
         <span className="relative h-px flex-1 bg-rule">
           <span ref={bar} className="absolute inset-0 origin-left bg-navy rtl:origin-right" style={{ transform: "scaleX(0)" }} />
         </span>
-        <span className="label text-muted">{t.collection.scrollHint}</span>
       </div>
     </div>
   );

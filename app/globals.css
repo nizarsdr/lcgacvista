@@ -183,12 +183,13 @@
   }
 
   /* Monospace data: coordinates, floors, reference numbers. Always LTR digits. */
+  /* Figures: the grotesk with tabular numerals (the monospace face read as
+     too technical). */
   .mono {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    line-height: var(--text-mono--line-height);
-    letter-spacing: 0.02em;
+    font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
   }
 
   .display {

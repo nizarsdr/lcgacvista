@@ -26,7 +26,7 @@ export default async function CollectionPage({ params }: PageProps<"/[locale]/co
   return (
     <div className="frame py-16 md:py-24">
       <RulerConfig height={120} floorHeight={4} />
-      <SectionHead number={t.index.number} label={t.index.label} aside={<bdi lang="en">{String(listings.length).padStart(2, "0")}</bdi>} />
+      <SectionHead number={t.index.number} label={t.index.label} />
       <div className="grid-12 mb-14 mt-12 items-end gap-y-6 md:mb-20 md:mt-20">
         <h1 className="display col-span-4 text-display-l md:col-span-7">{t.index.title}</h1>
         <p className="col-span-4 max-w-[42ch] text-lead text-muted md:col-span-4 md:col-start-9">{t.index.intro}</p>
